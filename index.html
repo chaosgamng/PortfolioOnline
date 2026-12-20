@@ -1,185 +1,281 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cameron Taylor portfolio</title>
+<meta name="claude:search" content="A one-page software engineer portfolio with a live particle gravity simulation as its hero. Visitors read about projects, work experience, skills, education and leadership, and can click the simulation to drop heavy masses that pull the particles. Dark page with light condensed type, vermilion accents and a vermilion contact band. Also called a personal website, developer portfolio or resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:dark;--bg:#120d0b;--ink:#f3ece8;--mute:#b5aaa5;--rule:#2d2420;--accent:#ff4a1c;--head:"Sofia Sans Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,48px);border-top:6px solid var(--ink);padding-top:14px;margin-bottom:28px}
+a{color:inherit;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.mute{color:var(--mute)}
+ul{margin:0;padding-left:1.1em}li{margin:4px 0}li::marker{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-brand">Portfolio</div>
-            <button class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
 
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Hello I am Cameron, I'm a CS Master's Student</h1>
-            <p class="hero-subtitle">Cybersecurity & AI Research Enthusiast | University of Arkansas</p>
-            <a href="#projects" class="cta-button">View My Work</a>
-        </div>
-    </section>
+<style>
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:18px max(5vw,16px);max-width:calc(1240px + 10vw);margin-inline:auto}
+nav b{font-family:var(--head);font-size:22px;font-weight:800}
+nav div{display:flex;flex-wrap:wrap;gap:4px 20px}
+nav div a{text-decoration:none;padding:10px 0;font-weight:600}
+nav div a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+</style>
+<nav aria-label="Main">
+  <b>Cameron Taylor</b>
+  <div>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>
-                        I'm a Master's student in Computer Science at the University of Arkansas with a strong passion for cybersecurity and artificial intelligence research. 
-                        My focus in AI primarly revolves around language and vision models, but I also have been bridiging into using AI for cybersecurity applications.
-                    </p>
-                    <p>
-                        Through my coursework and research, I've developed expertise in machine learning applications, 
-                        secure software development, and data analysis. I'm particularly interested in how AI can enhance cybersecurity applications.
-                    </p>
-                </div>
-                <div class="about-stats">
-                    <div class="stat">
-                        <h3>3+</h3>
-                        <p>Research Projects</p>
-                    </div>
-                    <div class="stat">
-                        <h3>Master's</h3>
-                        <p>University of Arkansas</p>
-                    </div>
-                    <div class="stat">
-                        <h3>2</h3>
-                        <p>Research Areas</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(52px,9vw,112px);letter-spacing:-.01em}
+.lead{font-size:clamp(19px,2.2vw,23px);line-height:1.4;margin:22px 0 14px;max-width:30ch}
+.hero p.mute{margin:0 0 26px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font:600 16px/1 "Instrument Sans",sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink)}
+.hlinks{display:flex;gap:22px;margin:14px 0 0;font-weight:600}.hlinks a{display:inline-block;padding:10px 0}
+.stage{position:relative;height:clamp(320px,46vw,560px);border-left:6px solid var(--accent)}
+#sim{display:block;width:100%;height:100%;color:var(--ink);cursor:crosshair;touch-action:manipulation}
+.cap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:10px;font-size:14px}
+.cap button{min-height:44px;padding:0 14px;font:600 14px "Instrument Sans",sans-serif;background:transparent;color:var(--ink);border:1.5px solid var(--rule);cursor:pointer}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.stage{border-left:0;border-top:6px solid var(--accent)}}
+</style>
+<header class="band" style="padding-bottom:clamp(28px,4vw,56px)"><div class="wrap hero">
+  <div>
+    <h1>Cameron Taylor</h1>
+    <p class="lead">Software engineer. I build and test software that runs on real hardware, from VR games to robots and sensors.</p>
+    <p class="mute">Computer science grad student at the University of Arkansas and software test intern at Rheem. I work mainly in Python and Java, and I'm growing my C++.</p>
+    <div class="cta">
+      <a class="btn" href="#projects">See my projects</a>
+      <a class="btn alt" href="mailto:camerontay2003@gmail.com">Email me</a>
+    </div>
+    <p class="hlinks"><a href="https://github.com/chaosgamng">GitHub</a><a href="https://www.linkedin.com/in/cameron-taylor-381a6a231/">LinkedIn</a></p>
+  </div>
+  <figure style="margin:0">
+    <div class="stage"><canvas id="sim" role="img" aria-label="Particles orbiting a central mass under gravity"></canvas></div>
+    <figcaption class="cap">
+      <span class="mute">A browser version of the particle gravity simulator I first wrote in C++. Click or tap to drop a heavy mass.</span>
+      <button id="reset" type="button">Reset simulation</button>
+    </figcaption>
+  </figure>
+</div></header>
 
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Projects</h2>
-            <div class="projects-grid">
-                <a class="project-card project-card-link" href="https://github.com/chaosgamng/numawarepublic" target="_blank" rel="noopener noreferrer" aria-label="Open NumaWare on GitHub">
-                    <div class="project-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
-                    <div class="project-content">
-                        <h3>NumaWare</h3>
-                        <p>Developed automated AI warehouse management system integrating robotics and machine learning for optimized inventory control.</p>
-                        <div class="project-tags">
-                            <span class="tag">Machine Learning</span>
-                            <span class="tag">Automation</span>
-                            <span class="tag">Speech to Text</span>
-                            <span class="tag">Natural Language Processing</span>
-                            <span class="tag">PyTorch</span>
-                        </div>
-                     </div>
-                </a>
-                <a class="project-card project-card-link" href="https://github.com/chaosgamng/Capstone" target="_blank" rel="noopener noreferrer" aria-label="Open NumaTransfer on GitHub">
-                    <div class="project-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
-                    <div class="project-content">
-                        <h3>NumaTransfer</h3>
-                        <p>Developed a AI transcript cross university transference system using agentic AI techniques.</p>
-                        <div class="project-tags">
-                            <span class="tag">Deep Learning</span>
-                            <span class="tag">Security</span>
-                            <span class="tag">Inter-Process Communication</span>
-                            <span class="tag">Agentic AI</span>
-                        </div>
-                     </div>
-                </a>
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px clamp(20px,4vw,56px);padding:26px 0;border-top:1px solid var(--rule)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj h3{font-size:clamp(28px,3.4vw,36px)}
+.kind{font-weight:600;margin:6px 0 2px}
+.stack{font-size:14.5px;color:var(--mute);margin:0}
+.proj p.sum{margin:0 0 8px;font-size:17px}
+.proj.feat h3{color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:0 22px;margin:8px 0 0;font-weight:600}
+.links a{display:inline-block;padding:10px 0}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="projects" class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div id="plist"></div>
+  </div>
+</section>
 
-                <div class="project-card">
-                    <div class="project-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
-                    <div class="project-content">
-                        <h3>NumaFarm</h3>
-                        <p>Implemented a AI powered robotic farming system for harvesting and replanting crops.</p>
-                        <div class="project-tags">
-                            <span class="tag">Robotics</span>
-                            <span class="tag">Python</span>
-                            <span class="tag">PyTorch</span>
-                            <span class="tag">Computer Vision</span>
-                            <span class="tag">Image manipulation</span>
-                            <span class="tag">Project Development</span>
-                            <span class="tag">Sprint Planning</span>
-                        </div>
-                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+#experience{background:#1b1411}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px clamp(20px,4vw,56px);padding:24px 0;border-top:1px solid var(--rule)}
+.job:first-of-type{border-top:0;padding-top:0}
+.job h3{font-size:30px}
+.job .when{font-weight:600;margin:6px 0 0}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="experience" class="band">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div id="jlist"></div>
+  </div>
+</section>
 
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>AI & Machine Learning</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">Python</span>
-                        <span class="skill-item">TensorFlow</span>
-                        <span class="skill-item">PyTorch</span>
-                        <span class="skill-item">Scikit-Learn</span>
-                        <span class="skill-item">Neural Networks</span>
-                        <span class="skill-item">NLP</span>
-                    </div>
-                </div>
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(28px,5vw,72px)}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 18px;padding:12px 0;border-top:1px solid var(--rule)}
+dl div:first-child{border-top:0;padding-top:0}
+dt{font-family:var(--head);font-weight:800;font-size:20px;line-height:1.2}
+dd{margin:0}
+.edu p{margin:0 0 18px}
+.edu b{font-family:var(--head);font-size:22px;font-weight:800;display:block;line-height:1.15}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){dl div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="skills" class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Skills</h2>
+      <dl id="slist"></dl>
+    </div>
+    <div class="edu">
+      <h2>Education</h2>
+      <p><b>University of Arkansas</b>M.S. in Computer Science<br><span class="mute">Expected spring 2028</span></p>
+      <p><b>University of Arkansas–Fort Smith</b>B.S. in Computer Science (AI/Data Science)<br><span class="mute">December 2025. Coursework includes computer architecture and signal processing.</span></p>
+      <h2 style="margin-top:36px">Leadership</h2>
+      <ul>
+        <li>President, ACM Student Chapter, UAFS</li>
+        <li>Student Government Senator, College of Arts and Sciences</li>
+        <li>ICPC Programming Team, 2023–24</li>
+        <li>Academic Excellence Award, UAFS Computer Science Department</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-                <div class="skill-category">
-                    <h3>Cybersecurity</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">Cryptography</span>
-                        <span class="skill-item">Network Security</span>
-                        <span class="skill-item">Penetration Testing</span>
-                        <span class="skill-item">Secure Coding</span>
-                        <span class="skill-item">Malware Analysis</span>
-                    </div>
-                </div>
+<style>
+#contact{background:var(--accent);color:#111}
+#contact h2{border-top-color:#111;color:#111}
+#contact p{font-size:clamp(18px,2vw,21px);max-width:44ch;margin:0 0 18px}
+#contact .mail{font-family:var(--head);font-weight:800;font-size:clamp(28px,5.4vw,56px);line-height:1.1;text-decoration:none;overflow-wrap:anywhere}
+#contact .mail:hover{text-decoration:underline;text-decoration-color:#111}
+#contact a:focus-visible{outline-color:#111}
+#contact .clinks{display:flex;flex-wrap:wrap;gap:0 28px;margin:20px 0 0;font-weight:600}#contact .clinks a{padding:10px 0;text-decoration-color:#111}
+</style>
+<section id="contact" class="band">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>I'm looking for entry-level software engineering and software test roles. The fastest way to reach me is email.</p>
+    <a class="mail" href="mailto:camerontay2003@gmail.com">camerontay2003@gmail.com</a>
+    <p class="clinks"><a href="https://github.com/chaosgamng">github.com/chaosgamng</a><a href="https://www.linkedin.com/in/cameron-taylor-381a6a231/">LinkedIn</a></p>
+  </div>
+</section>
 
-                <div class="skill-category">
-                    <h3>Programming & Tools</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">C++</span>
-                        <span class="skill-item">Java</span>
-                        <span class="skill-item">Git/GitHub</span>
-                        <span class="skill-item">Wireshark</span>
-                        <span class="skill-item">Jupyter Notebooks</span>
-                        <span class="skill-item">Linux</span>
-                        <span class="skill-item">Docker</span>
-                        <span class="skill-item">Kubernetes</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="section-subtitle">I'd love to hear from you. Let's connect!</p>
-             <div class="contact-content">
-                <div class="contact-info">
-                     <div class="social-links">
-                        <a href="https://github.com/chaosgamng" target="_blank" rel="noopener noreferrer" class="social-link">
-                            <span>GitHub</span>
-                        </a>
-                        <a href="https://www.linkedin.com/in/cameron-taylor-381a6a231/" target="_blank" rel="noopener noreferrer" class="social-link">
-                            <span>LinkedIn</span>
-                        </a>
-                    </div>
-                 </div>
-            </div>
-         </div>
-    </section>
+const GH='https://github.com/chaosgamng/';
+const projects=[
+  {t:'NumaWare',k:'Warehouse robotics research, team project',s:'Python, PyTorch, YOLO, NVIDIA Jetson, ROSMASTER robot car, speech-to-text',f:1,
+   sum:'A research project on automating a warehouse with robots: a robot car that finds and delivers crates, and a robot arm that picks them up on a spoken command.',
+   b:['Trained a YOLO object detection model and ran it on the robot car\u2019s NVIDIA Jetson, steering the car toward detected targets in real time.','Collected about 800 labeled camera frames by driving the car with a joystick, then trained a PyTorch CNN to predict driving commands from images.','Built models that turn detected object positions into robot arm targets, plus a speech-to-text pipeline that turns spoken commands into crate-collection tasks.'],
+   l:[['Research code',GH+'numawarepublic'],['Robot car app',GH+'Rosmaster-App'],['YOLO driving',GH+'ROSMASTER_YOLO']]},
+  {t:'NumaTransfer',k:'Agentic AI transfer-credit system, capstone project',s:'Python, Flask, Llama 3 8B, Hugging Face Transformers, PEFT/LoRA, ZeroMQ, SQLite',
+   sum:'A web app that helps students transfer credits: they upload a transcript, and an AI agent matches each course to its UAFS equivalent and fills out the transfer forms.',
+   b:['Pulls UAFS course-equivalency data for the student\u2019s previous school and matches it against the courses read from the transcript PDF.','Runs a Llama 3 8B model as a separate AI agent service that the Flask app talks to over ZeroMQ, so heavy model work stays off the web server.','Uses an ELECTRA text classifier to find the fields in PDF form templates and fill them in. Advisors approve or deny each request.'],
+   l:[['View code',GH+'Capstone']]},
+  {t:'VR Ping Pong',k:'Online multiplayer VR game',s:'Unity, C#',
+   sum:'A virtual reality ping pong game, built in Unity, where players compete against each other online.',
+   b:['Implemented a peer-to-peer multiplayer system that lets anyone join a match with a room code.']},
+  {t:'Distributed Sort',k:'Hadoop-style distributed sorting',s:'Java, TCP sockets, Kubernetes, Docker, Flask',
+   sum:'A fault-tolerant sorting system in Java that splits a large list of numbers across worker nodes and puts the sorted pieces back together.',
+   b:['A master node tracks workers with a multicast heartbeat and reassigns a chunk when a worker fails.','Workers sort their chunks with merge, insertion or bubble sort and handle each connection on its own thread.','Deployed the master and workers on Kubernetes, with a small Flask page for uploading files.'],
+   l:[['View code',GH+'distributed_final']]},
+  {t:'GPS Speedometer',k:'Real-time Raspberry Pi app, personal project',s:'Python, Raspberry Pi, serial GPS, I\u00b2C OLED display',
+   sum:'A live speedometer that reads GPS data and shows speed on a small OLED screen.',
+   b:['Parsed serial NMEA data from a GPS module and rendered live speed on an SSD1306 display.','Split serial input, processing and rendering into separate tasks.','Debugged Linux device permissions, dropped serial connections and intermittent GPS data.']},
+  {t:'Particle Gravity Simulator',k:'Real-time physics, personal project',s:'C++, SDL2, multithreading',
+   sum:'Click to add particles that pull on each other with gravity and merge when they collide. The original version of the simulation at the top of this page.',
+   b:['Splits the all-pairs gravity math across four threads, separate from rendering.','Colors each particle by its mass as it absorbs smaller ones.'],
+   l:[['View code',GH+'Particle-Gravity-Simulator']]},
+  {t:'Moodle Survey Plugin',k:'Course survey tool, team project',s:'PHP, MySQL, Moodle, Mustache',
+   sum:'A Moodle plugin that lets instructors assign surveys to students and lets students take them from a dashboard.',
+   b:['Wrote data-access code for survey questions and assignments using PDO prepared statements.'],
+   l:[['View code',GH+'moodle_survey']]},
+  {t:'Where I started',k:'Projects from before college',s:'Godot, GDScript, Java, Lua, web',
+   sum:'I got into programming by building things I wanted to use or play.',
+   b:['Small games in Godot using GDScript.','A website for reading webtoons, my first full web project.','A tic-tac-toe AI and other practice programs in Java, and contributions to Magyka, a role-playing game written in Lua.'],
+   l:[['Java practice',GH+'JavaProjects'],['Magyka work',GH+'love-magyka']]}
+];
+document.getElementById('plist').innerHTML=projects.map(p=>`<article class="proj${p.f?' feat':''}">
+  <div><h3>${esc(p.t)}</h3><p class="kind">${esc(p.k)}</p><p class="stack">${esc(p.s)}</p></div>
+  <div><p class="sum">${esc(p.sum)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.l?`<p class="links">${p.l.map(([a,u])=>`<a href="${esc(u)}">${esc(a)}</a>`).join('')}</p>`:''}</div>
+</article>`).join('');
 
-    <script src="script.js"></script>
+const jobs=[
+  {t:'Rheem',r:'Software Test Intern',w:'January 2025 to present',
+   b:['Develop and maintain requirements-based test sets that verify HVAC system behavior against specifications.','Build and optimize automated tests that make system validation more repeatable and consistent.','Design test suites and the software tools used to run and evaluate system-level tests.']},
+  {t:'University of Arkansas–Fort Smith',r:'Artificial Intelligence Lab Assistant',w:'October 2023 to present',
+   b:['Develop and apply machine learning models that automate manual processes and support research prototypes.','Prototype computer vision and natural language processing methods, and prepare datasets for training.','Write reusable technical documentation that speeds up recurring research and development tasks.']}
+];
+document.getElementById('jlist').innerHTML=jobs.map(j=>`<article class="job">
+  <div><h3>${esc(j.t)}</h3><p class="when">${esc(j.r)}</p><p class="mute" style="margin:0">${esc(j.w)}</p></div>
+  <ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+</article>`).join('');
+
+const skills=[
+  ['Languages','Python, Java, C#, SQL, PHP, HTML, and working knowledge of C++'],
+  ['Games','Unity, Unreal Engine, VR development, peer-to-peer multiplayer networking'],
+  ['Testing','Requirements-based testing, automated test suites, debugging'],
+  ['AI','Computer vision (YOLO), NLP, PyTorch, TensorFlow, Hugging Face Transformers, LoRA with PEFT'],
+  ['Hardware','Linux, NVIDIA Jetson, Raspberry Pi, robot cars and arms, serial and I²C'],
+  ['Data and web','PostgreSQL, MariaDB, MySQL, SQLite, Flask, Apache, ZeroMQ'],
+  ['DevOps','Git and GitHub, Docker, Kubernetes, distributed computing'],
+  ['Foundations','Object-oriented programming, data structures and algorithms']
+];
+document.getElementById('slist').innerHTML=skills.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+
+/* Gravity simulation */
+const cv=document.getElementById('sim'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,dpr=1,P=[],M=[],ink='#111',acc='#ff4a1c',bg='#fff',run=true,raf=0;
+const G=1,EPS2=60,CENTER=900;
+function colors(){const s=getComputedStyle(cv);ink=s.color;acc=s.getPropertyValue('--accent').trim()||'#ff4a1c';bg=getComputedStyle(document.body).backgroundColor}
+function spawn(){
+  const r0=Math.min(W,H)*0.44,a=Math.random()*Math.PI*2,r=r0*(0.18+0.82*Math.sqrt(Math.random()));
+  const v=Math.sqrt(G*CENTER/r)*(0.9+Math.random()*0.15);
+  return{x:W/2+Math.cos(a)*r,y:H/2+Math.sin(a)*r,vx:-Math.sin(a)*v,vy:Math.cos(a)*v,m:0.5,hot:Math.random()<0.12}
+}
+function seed(){const n=W<520?150:240;P=Array.from({length:n},spawn);M=[]}
+function step(dt){
+  const n=P.length,cxm=W/2,cym=H/2;
+  for(let i=0;i<n;i++){
+    const p=P[i];let ax=0,ay=0;
+    let dx=cxm-p.x,dy=cym-p.y,d2=dx*dx+dy*dy+EPS2,inv=G*CENTER/(d2*Math.sqrt(d2));ax+=dx*inv;ay+=dy*inv;
+    for(const m of M){dx=m.x-p.x;dy=m.y-p.y;d2=dx*dx+dy*dy+EPS2;inv=G*m.m/(d2*Math.sqrt(d2));ax+=dx*inv;ay+=dy*inv}
+    for(let j=0;j<n;j++){if(j===i)continue;const q=P[j];dx=q.x-p.x;dy=q.y-p.y;d2=dx*dx+dy*dy+EPS2;inv=G*q.m/(d2*Math.sqrt(d2));ax+=dx*inv;ay+=dy*inv}
+    p.vx+=ax*dt;p.vy+=ay*dt;
+  }
+  for(let i=0;i<n;i++){const p=P[i];p.x+=p.vx*dt;p.y+=p.vy*dt;
+    if(p.x<-W||p.x>2*W||p.y<-H||p.y>2*H)P[i]=spawn()}
+}
+function draw(trail){
+  cx.setTransform(dpr,0,0,dpr,0,0);
+  cx.globalAlpha=trail?0.2:1;cx.fillStyle=bg;cx.fillRect(0,0,W,H);cx.globalAlpha=1;
+  cx.fillStyle=ink;for(const p of P)if(!p.hot)cx.fillRect(p.x-1,p.y-1,2,2);
+  cx.fillStyle=acc;for(const p of P)if(p.hot)cx.fillRect(p.x-1.5,p.y-1.5,3,3);
+  cx.beginPath();cx.arc(W/2,H/2,7,0,Math.PI*2);cx.fill();
+  cx.strokeStyle=ink;cx.lineWidth=2;for(const m of M){cx.beginPath();cx.arc(m.x,m.y,6,0,Math.PI*2);cx.stroke()}
+}
+function settle(k){for(let i=0;i<k;i++)step(0.5);draw(false)}
+function loop(){if(run){step(0.5);step(0.5);draw(true)}raf=requestAnimationFrame(loop)}
+function size(){
+  const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;
+  dpr=Math.min(devicePixelRatio||1,2);const nw=Math.round(r.width),nh=Math.round(r.height);
+  const first=!W;W=nw;H=nh;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  colors();if(first||!P.length)seed();if(still)settle(200);else draw(false)
+}
+const ro=new ResizeObserver(size);ro.observe(cv);
+const io=new IntersectionObserver(e=>{run=e[0].isIntersecting&&!document.hidden});io.observe(cv);
+document.addEventListener('visibilitychange',()=>{run=!document.hidden});
+const mo=new MutationObserver(()=>{colors();draw(false)});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{colors();draw(false)});
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();M.push({x:e.clientX-r.left,y:e.clientY-r.top,m:700});if(M.length>3)M.shift();if(still)settle(120)});
+document.getElementById('reset').addEventListener('click',()=>{seed();if(still)settle(200);else draw(false)});
+if(!still)loop();
+}
+</script>
 </body>
 </html>
